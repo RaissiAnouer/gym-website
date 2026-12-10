@@ -21,11 +21,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6.1.0
 
-      - name: print env
-        run: |
-          echo "Environment: ${{ env.NODE_ENV }}"
-          echo "Log level: ${{ env.LOG_LEVEL }}"
-          echo "Secret length: ${#TEST_SECRET}"
+
 
       - name: install Node.js
         uses: actions/setup-node@v6.5.0
