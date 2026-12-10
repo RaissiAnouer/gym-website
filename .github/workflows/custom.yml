@@ -1,41 +1,37 @@
+
 name: getting started
+
 on:
   workflow_dispatch:
 
 jobs:
   setupNode:
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [16.x, 18.x, 20.x]
+
     env:
       NODE_ENV: test
       LOG_LEVEL: debug
-      TEST_SECRET: secrets.TEST_SECRET
+      TEST_SECRET: ${{ secrets.TEST_SECRET }}
 
-     strategy:
-       matrix:
-         node-versions:[16.x,18.x,20.x]
     steps:
       - name: checkout
         uses: actions/checkout@v6.1.0
-        
+
       - name: print env
         run: |
-          echo "Environment: ${{env.NODE_ENV}}"
-          echo "Log level: ${{env.LOG_LEVEL}}"
-          echo "Secret: ${#TEST_SECRET}"
-      
-      
-      - name: install Node.js 22
+          echo "Environment: ${{ env.NODE_ENV }}"
+          echo "Log level: ${{ env.LOG_LEVEL }}"
+          echo "Secret length: ${#TEST_SECRET}"
+
+      - name: install Node.js
         uses: actions/setup-node@v6.5.0
         with:
-          node-version: 22
-          cache: 'npm'
+          node-version: ${{ matrix.node-version }}
+          cache: npm
 
-      - name: run npm install 
+      - name: run npm install
         run: npm install
-      
-        
-
-      
-       
-       
-    
